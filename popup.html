@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix AI 字幕翻译设置</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部品牌栏与总开关 -->
+    <header class="header">
+      <div class="brand">
+        <span class="logo-badge">N</span>
+        <div>
+          <h1>Netflix & YouTube AI 字幕</h1>
+          <p class="subtitle">自动识别语言 · 0延迟实时简中</p>
+        </div>
+      </div>
+      <label class="switch" title="开启或暂停字幕实时翻译">
+        <input type="checkbox" id="enabledToggle" checked />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <!-- 字幕显示模式切换（双语叠加 / 仅显示中文） -->
+    <section class="card">
+      <div class="section-title">字幕显示模式（实时生效）</div>
+      <div class="segmented-control" id="displayModeGroup">
+        <button type="button" class="seg-btn active" data-mode="bilingual">
+          双语字幕叠加
+        </button>
+        <button type="button" class="seg-btn" data-mode="chinese_only">
+          仅显示简体中文
+        </button>
+      </div>
+
+      <div class="row-grid">
+        <div class="field-inline">
+          <label for="fontSizeInput">中文字号: <span id="fontSizeVal">28</span>px</label>
+          <input type="range" id="fontSizeInput" min="18" max="46" step="1" value="28" />
+        </div>
+        <div class="field-inline color-field">
+          <label for="textColorInput">字体颜色</label>
+          <input type="color" id="textColorInput" value="#FFD700" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 翻译速度与引擎模式 -->
+    <section class="card">
+      <div class="section-title">翻译速度与引擎配置</div>
+
+      <div class="form-group">
+        <label for="engineModeSelect">响应速度模式</label>
+        <select id="engineModeSelect">
+          <option value="hybrid">⚡ 极速秒出 + AI 精翻覆盖 (推荐 · 0等待)</option>
+          <option value="fast_only">🚀 仅毫秒级极速翻译 (免API Key · 80ms秒出)</option>
+          <option value="ai_only">🤖 仅使用 AI 大模型翻译</option>
+        </select>
+      </div>
+
+      <div id="aiConfigBox" class="ai-config-box">
+        <div class="form-group">
+          <label for="providerSelect">AI 服务商预设</label>
+          <select id="providerSelect">
+            <option value="deepseek">DeepSeek (deepseek-chat)</option>
+            <option value="openai">OpenAI 官方 (gpt-4o-mini)</option>
+            <option value="qwen">阿里云通义千问 (qwen-turbo 极速)</option>
+            <option value="siliconflow">SiliconFlow 硅基流动</option>
+            <option value="groq">Groq (LPU 超高速推理)</option>
+            <option value="ollama">本地 Ollama (离线免费)</option>
+            <option value="custom">自定义 OpenAI 兼容接口</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="apiBaseUrlInput">API Base URL</label>
+          <input
+            type="text"
+            id="apiBaseUrlInput"
+            placeholder="https://api.deepseek.com/v1"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="apiKeyInput">
+            <span>API Key</span>
+            <button type="button" id="toggleKeyBtn" class="link-btn">显示</button>
+          </label>
+          <input
+            type="password"
+            id="apiKeyInput"
+            placeholder="sk-... (选极速模式可不填)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="modelInput">模型名称 (注意别用 r1 等慢思考模型)</label>
+          <input
+            type="text"
+            id="modelInput"
+            placeholder="deepseek-chat / gpt-4o-mini"
+            spellcheck="false"
+          />
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="useContextToggle" />
+          <span>携带前文语境 (关闭可进一步提升响应速度)</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 底部操作按钮与状态反馈 -->
+    <div class="actions">
+      <button type="button" id="testBtn" class="btn btn-secondary">测试 AI 连接</button>
+      <button type="button" id="saveBtn" class="btn btn-primary">保存配置</button>
+    </div>
+
+    <div id="statusBanner" class="status-banner hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

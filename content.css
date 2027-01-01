@@ -1,0 +1,93 @@
+/* Netflix & YouTube AI 字幕实时翻译 - 页面注入样式 */
+
+:root {
+  --nf-ai-font-size: 28px;
+  --nf-ai-text-color: #FFD700;
+  --nf-ai-bg-opacity: 0.65;
+}
+
+/* AI 翻译字幕浮层主容器 */
+#nf-ai-subtitle-overlay {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  transform: translateX(-50%);
+  width: 86%;
+  max-width: 1200px;
+  z-index: 2147483646;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  transition: opacity 0.1s ease-in-out, bottom 0.18s ease;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 当 Netflix 底部控制栏呼出时，自动略微上移字幕避免遮挡进度条 */
+.watch-video--player-view:has(.PlayerControlsNeo__layout--active) #nf-ai-subtitle-overlay,
+.watch-video:has(.active-itr) #nf-ai-subtitle-overlay {
+  bottom: 16%;
+}
+
+/* 当 YouTube 底部控制栏显示时，自动略微上移字幕避免遮挡进度条 */
+#movie_player:not(.ytp-autohide) #nf-ai-subtitle-overlay {
+  bottom: 15%;
+}
+
+/* 翻译字幕文本块 */
+.nf-ai-sub-box {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 8px;
+  background: transparent;
+}
+
+/* 翻译后的简体中文主文本 */
+.nf-ai-sub-cn {
+  font-size: var(--nf-ai-font-size);
+  line-height: 1.42;
+  font-weight: 600;
+  color: var(--nf-ai-text-color);
+  letter-spacing: 0.5px;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.95),
+    0 0 2px rgba(0, 0, 0, 0.9);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 双语模式下在自定义浮层顶部显示的原文 */
+.nf-ai-sub-orig {
+  font-size: calc(var(--nf-ai-font-size) * 0.68);
+  line-height: 1.35;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 4px;
+  text-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.95),
+    0 0 2px rgba(0, 0, 0, 0.85);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 错误提示微标签 */
+.nf-ai-sub-error {
+  font-size: 14px;
+  color: #ff6b6b;
+  background: rgba(20, 0, 0, 0.78);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(229, 9, 20, 0.5);
+}
+
+/*
+ * 当开启插件时，将 Netflix 与 YouTube 原生字幕容器设为视觉透明（保留 DOM 节点持续更新供插件捕获）
+ * 由我们的 #nf-ai-subtitle-overlay 统一美观地渲染【双语字幕】或【纯中文字幕】
+ */
+body.nf-ai-translator-active .player-timedtext-text-container,
+body.nf-ai-translator-active .ytp-caption-window-container .caption-window {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
